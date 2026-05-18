@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruda Kura | Restauracja z otwartą kuchnią | Augustów</title>
+    <style>
+        /* Stylistyka: Rustykalna elegancja, Ciepło, Rzemiosło */
+        :root {
+            --bg-color: #faf6f0; /* Bardzo ciepła, chlebowa biel */
+            --bg-card: #ffffff;
+            --text-main: #a81d04; /* Głęboki, ciepły brąz */
+            --text-muted: #ff4400;
+            --primary: #c85a17; /* "Rudy" - Miedziany, rdzawy pomarańcz */
+            --primary-hover: #a04510;
+            --accent: #e6b37a;
+            --shadow: 0 12px 30px rgba(62, 39, 35, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+        
+        /* Eleganckie nagłówki szeryfowe */
+        h1, h2, h3, h4, .logo { font-family: 'Playfair Display', 'Georgia', serif; }
+        
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        /* Nawigacja */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5vw; background: rgba(250, 246, 240, 0.95); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.04); backdrop-filter: blur(10px); border-bottom: 2px solid var(--primary); }
+        .logo { font-size: 28px; font-weight: 900; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: 1px; }
+        .logo span { color: var(--primary); }
+        
+        nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+        nav ul li a { text-decoration: none; color: var(--text-main); font-size: 14px; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 101; }
+        .hamburger span { width: 30px; height: 2px; background-color: var(--text-main); transition: 0.3s; }
+        .mobile-only { display: none; }
+
+        /* Przyciski */
+        .btn { display: inline-block; padding: 15px 35px; background-color: var(--primary); color: #fff !important; text-decoration: none; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; border: 2px solid var(--primary); border-radius: 3px; }
+        .btn:hover { background-color: transparent; color: var(--primary) !important; }
+        .btn-outline { background-color: transparent; color: var(--white) !important; border: 2px solid var(--white); }
+        .btn-outline:hover { background-color: var(--primary); border-color: var(--primary); color: var(--white) !important; }
+
+        /* Hero */
+        .hero { 
+            height: 90vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-align: center;
+            /* Zdjęcie klimatycznej restauracji/dobrego jedzenia */
+            background: linear-gradient(rgba(30, 20, 15, 0.7), rgba(30, 20, 15, 0.85)), 
+                        url('https://scontent-waw2-1.xx.fbcdn.net/v/t39.30808-6/621916395_1778447956748491_1655050465096158024_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=FiumEonSY5AQ7kNvwG0LSEU&_nc_oc=Ado5TgGuXqcBSOVr3A6Pg9C7giMkpDf0hLfrczwPOwsjGztdpUJ7pjnd_y98lESTbsw&_nc_zt=23&_nc_ht=scontent-waw2-1.xx&_nc_gid=VmfUCcSzSY9DlIvN_Hqp1A&_nc_ss=7b2a8&oh=00_Af5R5iqXe8gn6CF557L_faQFaeENxa45NCylxAd_nsessA&oe=6A110CE3') center/cover; 
+        }
+        .hero-content { max-width: 800px; padding: 20px; }
+        .badge { display: inline-block; background: var(--accent); color: var(--text-main); padding: 5px 20px; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; border-radius: 2px; }
+        .hero-content h1 { font-size: 65px; color: #fff; margin-bottom: 25px; line-height: 1.1; letter-spacing: 1px; }
+        .hero-content p { font-size: 20px; color: #e8e3df; margin-bottom: 40px; font-weight: 300; line-height: 1.6; }
+
+        /* Sekcje */
+        section { padding: 100px 5vw; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 42px; text-align: center; margin-bottom: 20px; color: var(--text-main); }
+        h2 span { color: var(--primary); font-style: italic; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; font-size: 17px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+
+        /* O Nas / Koncept */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feature-card { background: var(--bg-card); padding: 50px 40px; border-radius: 4px; box-shadow: var(--shadow); text-align: center; border-bottom: 4px solid var(--accent); transition: 0.4s; position: relative; overflow: hidden; }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .feature-icon { font-size: 45px; margin-bottom: 25px; display: inline-block; color: var(--primary); }
+        .feature-card h4 { font-size: 24px; color: var(--text-main); margin-bottom: 15px; }
+        .feature-card p { font-size: 16px; color: var(--text-muted); }
+
+        /* Baner Rezerwacji */
+        .cta-banner { background: var(--text-main); color: #fff; padding: 80px 5vw; text-align: center; margin: 50px 0; border-top: 5px solid var(--primary); border-bottom: 5px solid var(--primary); }
+        .cta-banner h3 { font-size: 36px; margin-bottom: 20px; color: var(--accent); }
+        .cta-banner p { font-size: 18px; margin-bottom: 35px; color: #e8e3df; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* Opinie */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .review-card { background: var(--bg-card); padding: 40px; border-radius: 4px; box-shadow: var(--shadow); position: relative; }
+        .review-card::before { content: '"'; position: absolute; top: 20px; right: 30px; font-size: 80px; color: rgba(200, 90, 23, 0.1); font-family: Georgia, serif; line-height: 1; }
+        .stars { color: var(--primary); font-size: 20px; margin-bottom: 15px; letter-spacing: 2px; }
+        .review-text { font-style: italic; color: var(--text-muted); margin-bottom: 25px; font-size: 16px; line-height: 1.8; }
+        .review-author { font-weight: bold; text-transform: uppercase; font-size: 13px; color: var(--text-main); letter-spacing: 1px; }
+
+        /* Stopka */
+        footer { background: #2a1a15; color: #d7ccc8; padding: 80px 5vw 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { font-size: 22px; margin-bottom: 25px; color: var(--white); letter-spacing: 1px; }
+        .footer-col p { margin-bottom: 15px; font-size: 15px; display: flex; align-items: flex-start; gap: 10px; }
+        .footer-col a { color: var(--accent); text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .footer-col a:hover { color: var(--white); }
+        
+        .fb-btn { display: inline-flex; align-items: center; gap: 10px; background: #1877F2; padding: 12px 25px; border-radius: 4px; color: white !important; font-weight: bold; margin-top: 15px; transition: 0.3s; font-family: 'Inter', sans-serif; text-transform: none; border: none; }
+        .fb-btn svg { width: 20px; height: 20px; fill: white; }
+        .fb-btn:hover { background: #166fe5; transform: translateY(-3px); }
+
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 60px; padding-top: 25px; font-size: 13px; color: #8d6e63; }
+
+        /* Wersja Mobilna */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            nav ul { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background: var(--bg-color); flex-direction: column; justify-content: center; transition: 0.4s ease; border-left: 5px solid var(--primary); }
+            nav ul.active { right: 0; }
+            .mobile-only { display: block; margin-top: 20px; }
+            nav ul li a { font-size: 18px; }
+            
+            .hero-content h1 { font-size: 45px; }
+            .badge { letter-spacing: 1px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Ruda <span>Kura</span></div>
+        <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <ul id="navMenu">
+            <li><a href="#koncept" onclick="toggleMenu()">Nasz Koncept</a></li>
+            <li><a href="#opinie" onclick="toggleMenu()">Opinie</a></li>
+            <li><a href="#kontakt" onclick="toggleMenu()">Kontakt</a></li>
+            <li class="mobile-only"><a href="tel:660305321" class="btn">Zadzwoń: 660 305 321</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">Restauracja Augustów</div>
+            <h1>Jedyna taka <br><span>otwarta kuchnia.</span></h1>
+            <p>Powstaliśmy z miłości do lokalności, co udowadniamy naszymi daniami i niezwykłą gościnnością. Specjalizujemy się w drobiu i nie tylko.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="tel:660305321" class="btn">Zarezerwuj Stolik</a>
+                <a href="#koncept" class="btn btn-outline">Poznaj nasz koncept</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="koncept">
+        <h2>Miłość do <span>Lokalności</span></h2>
+        <p class="section-subtitle">Stworzyliśmy miejsce, w którym rzemiosło kulinarne łączy się z wyjątkową atmosferą. Zobaczysz u nas, jak powstaje Twoje danie.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h4>Otwarta Kuchnia</h4>
+                <p>Jako jedyni w regionie posiadamy w pełni otwartą kuchnię. Możesz podziwiać pracę naszych kucharzy i czuć niesamowity aromat przygotowywanych dań od samego progu.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍗</div>
+                <h4>Specjalność: Drób</h4>
+                <p>Nasz konik to drób podawany na najwyższym poziomie, ale w naszej sezonowej karcie zaskoczymy Cię również doskonałymi daniami z ryb (m.in. obłędna polędwica z dorsza) czy mięs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h4>Klimat i Gościnność</h4>
+                <p>Dobre jedzenie to tylko połowa sukcesu. Zadbaliśmy o przepiękne, nowoczesne wnętrze i profesjonalną obsługę, by każdy Twój wieczór u nas był wyjątkowy.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-banner">
+        <h3>Gotowy na kulinarną podróż?</h3>
+        <p>Nasze stoliki szybko znikają, szczególnie w sezonie. Zadzwoń do nas i zarezerwuj miejsce dla siebie i swoich bliskich.</p>
+        <a href="tel:660305321" class="btn">📞 660 305 321</a>
+    </div>
+
+    <section id="opinie">
+        <h2>Co mówią <span>nasi Goście?</span></h2>
+        <p class="section-subtitle">Zaufały nam tysiące osób. Zebraliśmy ponad 1400 opinii ze średnią 4.7 ⭐ na Google.</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Jedzenie, obsługa oraz klimat na bardzo wysokim poziomie. Średnio bywam tam raz w miesiącu. Za każdym razem biorę coś innego. I w tej kwestii mogę wyrazić swoją opinię, że co byś nie zamówił, to zawsze smakuje. Podanie oraz porcje są odpowiednie."</p>
+                <div class="review-author">— Maciej W. (Lokalny Przewodnik)</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Na początku przywitał nas szef lokalu, który przedstawił sezonowe menu, bardzo miły akcent. Później nastąpiły zamówienia a wybierać było z czego. Moja polędwica z dorsza palce lizać, soczysta, smaczna, do tego zaskakujące dodatki. Dobre lemoniady!"</p>
+                <div class="review-author">— Marcin (Lokalny Przewodnik)</div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontakt">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Ruda Kura</h4>
+                <p>Restauracja z pasją, otwartą kuchnią i doskonałym menu w sercu Augustowa.</p>
+                
+                <a href="https://www.facebook.com/RudaKuraAugustow/?locale=pl_PL" target="_blank" class="fb-btn">
+                    <svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+                    Nasz profil Facebook
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>Rezerwacje</h4>
+                <p>Zadzwoń do nas, aby zarezerwować stolik:</p>
+                <p style="margin-top: 10px; font-size: 22px;">📞 <a href="tel:660305321">660 305 321</a></p>
+                <p style="margin-top: 15px;">✉️ <a href="mailto:rudakura.augustow@gmail.com" style="color: #d7ccc8; font-weight: normal;">rudakura.augustow@gmail.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Lokalizacja i Godziny</h4>
+                <p>📍 ul. Hoża 4</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;16-300 Augustów</p>
+                <p style="margin-top: 15px;">🕒 Otwarte: <strong>od środy do niedzieli, 13:00</strong></p>
+                <p>❌ Poniedziałek, Wtorek: <strong>Zamknięte</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Restauracja Ruda Kura Augustów. Projekt i wykonanie: [Twoje Imię/Nazwa]</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
